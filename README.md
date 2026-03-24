@@ -29,15 +29,11 @@ The project focuses on user experience, visual feedback, and engaging interactio
 
 ## 🚀 Live Demo
 
-👉 [Play the game](#)  
-
-I will publish the game soon.
+👉 I will publish the game soon.
 
 ---
 
 ## 📸 Preview
-
-![Character Customization Screenshot](#)  
 ![Screenshot 9](https://github.com/user-attachments/assets/ca5b80d9-5413-4bc6-87bd-b93922909c25)
 
 ---
@@ -55,6 +51,12 @@ I will publish the game soon.
 ## 🧩 How it works
 
 The application is built using HTML5 Canvas and CreateJS to render and update the character dynamically.
+Click in "Iniciar"
+![Screenshot 10](https://github.com/user-attachments/assets/efd8a191-0fa7-4853-8246-076fc7da105b)
+
+Translate the website into your preferred language and follow the instructions
+![Screenshot 11](https://github.com/user-attachments/assets/0ef77ab0-825d-425a-83ad-235f98fcffc9)
+
 
 Each customization option (eyes, clothes, etc.) is modular and updates the character in real time.  
 The system allows combining multiple visual elements while maintaining consistency and responsiveness.
