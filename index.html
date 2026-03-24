@@ -1,0 +1,495 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Papelador</title>
+    <script src="https://code.createjs.com/createjs-2015.11.26.min.js"></script>
+    <script src="https://code.createjs.com/soundjs-0.6.2.min.js"></script></head>
+    <script src="http://code.createjs.com/movieclip-0.6.0.min.js"></script>
+    <script src="http://parall.ax/parallax/js/jspdf.js"></script>
+    <script type="text/javascript" src="js/ADA.min.js"></script>
+    <script type="text/javascript" src="impresion/fpdf.php"></script>
+    <script src="http://mrrio.github.io/jsPDF/dist/jspdf.debug.js"></script>
+    <link rel="stylesheet" href="css/style.min.css" type="text/css" media="all" /> </head>
+    <body onload="inicial()">
+<section id="titulo">
+    <div>
+        <button type="button" class="iniciarJuego" onclick="escenarioTuto()"> <img src="botones/iniciar.png" /> </button>
+    </div>
+</section>
+<section id="tutorial">
+    <div id="espaciotuto"><div id="containTuto"><span id="textoTuto"></span> </div></div>
+    <div id="direccion">
+        <button type="button" class="atras" onclick="atras()"><img src="botones/bl.png" /></button>
+        <button type="button" class="adelante" onclick="adelante()"><img src="botones/br.png" /></button>
+    </div>
+    <div id="skip">
+        <button type="button" class="skip" onclick="saltaTuto()"> <img src="botones/skip.png" /> </button>
+    </div>
+</section>
+<section id="juego">
+    <div id="nubes"></div>
+    <div id="container">
+    
+        <div id="backpista">
+            <button type="button" class="close" onclick="closepista()">x</button>
+                <div id="containPista">
+                    <div id="pistaBig">
+                    <span id="pista"></span>
+                    <div id="selectorPista">
+                        <div id="uno" onclick="pistaAd(0)"><img src="botones/numero.png" /><span>1</span></div>
+                        <div id="dos" onclick="pistaAd(1)"><img src="botones/numero.png" /><span>2</span></div>
+                        <div id="tres" onclick="pistaAd(2)"><img src="botones/numero.png" /><span>3</span></div>
+                        <div id="cuatro" onclick="pistaAd(3)"><img src="botones/numero.png" /><span>4</span></div>
+                        <div id="cinco" onclick="pistaAd(4)"><img src="botones/numero.png" /><span>5</span></div>
+                    </div>
+                    </div>
+                </div>
+
+        </div>
+        <div id="backreto">
+            <button type="button" class="close" id="cierrareto" onclick="closereto()">x</button>
+            <div id="containReto">
+                    <span id="reto"></span>
+
+                </div>
+        </div>
+        <div class="menuAlto" id="menuAlto">
+            <ul>
+                <li>
+                    <div class="reto" id="botonpista" onclick="pistas()"><img src="botones/pistas.png" /></div>
+                </li>
+                <li id="final">
+                    <div class="reto" id="botonreto" onclick="retos()"><img id="botonretoimg" src="botones/r1.png" /></div>
+                </li>
+            </ul>
+
+    <div id="mibrillo">
+        <div id="brillos" class="brillos0001"></div>
+    </div>
+
+        </div>
+        <div class="menuIz" id="menuIz">
+            <ul id="PaperRetos">
+                <div class="titleCont"> <span class="title">Cambios Físicos</span></div>
+                <li onclick="abre('colorCuerpo')">
+                    <div class="accesories">Color Base</div>
+                </li>
+                <li onclick="abre('ojos')">
+                    <div class="accesories">Ojos</div>
+                </li>
+                <li onclick="abre('pelo')">
+                    <div class="accesories">Cabello</div>
+                </li>
+                <li onclick="abre('nariz')">
+                    <div class="accesories">Nariz</div>
+                </li>
+                <li onclick="abre('ropa')">
+                    <div class="accesories">Ropa</div>
+                </li>
+                <li onclick="abre('forma')">
+                    <div class="accesories">Extremidades</div>
+                </li>
+                <li onclick="abre('oreja')">
+                    <div class="accesories">Orejas</div>
+                </li>
+                <li onclick="abre('boca')">
+                    <div class="accesories">Boca</div>
+                </li>
+                <li onclick="abre('bigote')" onclick="abre('colorCuerpo')">
+                    <div class="accesories">Bigote</div>
+                </li>
+                <li onclick="abre('accesorios')">
+                    <div class="accesories">Accesorios</div>
+                </li>
+            </ul>
+            <ul id="PaperDragui">
+
+                <li onclick="abre('colorCuerpoDragui')">
+                    <div class="accesories">Cuerpo</div>
+                </li>
+                <li onclick="abre('manchasDragui')">
+                    <div class="accesories">Manchas</div>
+                </li>
+                <li onclick="abre('cuernosDragui')">
+                    <div class="accesories">Cuernos</div>
+                </li>
+                
+                <li onclick="abre('barrigaDragui')">
+                    <div class="accesories">Bariga</div>
+                </li>
+            </ul>
+        </div>
+        <div class="canvas" id="padreCanvas">
+            <canvas id="demoCanvas"></canvas>
+            <canvas id="impresionCanvas"></canvas>
+        </div>
+        <div id="Cronometro">
+            <img src="botones/Reloj.png"/>
+            <span id="Hora">
+                
+            </span>
+        </div>
+        <div class="menuSup" id="menuSup">
+            <ul class="colors" id="colorCuerpo">
+                <li>
+                    <ul class="uno">              
+                        <li id="rosa" onclick="changeColor(0,0)"></li>
+                        <li id="cafe" onclick="changeColor(1,0)"></li>
+                        <li id="verde" onclick="changeColor(2,0)"></li>
+                        <li id="rojo" onclick="changeColor(3,0)"></li>
+                        <li id="amarillo" onclick="changeColor(4,0)"></li>
+                        <li id="azul" onclick="changeColor(5,0)"></li>
+                        <li id="violeta" onclick="changeColor(6,0)"></li>
+                        <li class="removePiece" id="rp0" onclick="changeColor(7,0);">
+                            <div class="help2" id="hremover0">
+                                <span>Remover</span> 
+                                <img class="helpArrow2" src="botones/FlechaAyuda.png" />    
+                            </div>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+            <ul class="colors" id="ojos">
+                <li>
+                    <ul class="cambioIzq" onclick="cambioMenu(1)"><img src="botones/btn_i.png"/></ul>
+                    <ul class="uno" id="item1">
+                        <li id="" onclick="changeColor(0,2)"><img src="texturas/ojos/1.png" /></li>
+                        <li id="" onclick="changeColor(1,2)"><img src="texturas/ojos/2.png" /></li>
+                        <li id="" onclick="changeColor(2,2)"><img src="texturas/ojos/3.png" /></li>
+                        <li id="" onclick="changeColor(3,2)"><img src="texturas/ojos/4.png" /></li>
+                        <li id="" onclick="changeColor(4,2)"><img src="texturas/ojos/5.png" /></li>
+                        <li id="" onclick="changeColor(5,2)"><img src="texturas/ojos/6.png" /></li>
+                        <li id="" onclick="changeColor(6,2)"><img src="texturas/ojos/7.png" /></li>
+                        <li id="" onclick="changeColor(7,2)"><img src="texturas/ojos/8.png" /></li>
+                    </ul>
+                    <ul class="dos" id="item2">
+                        <li class="removePiece" id="rp1" onclick="removeEl(2);">
+                            <div class="help2" id="hremover">
+                                <span>Remover</span> 
+                                <img class="helpArrow2" src="botones/FlechaAyuda.png" />    
+                            </div>
+                        </li>
+                    </ul>
+                    <ul class="cambioDer" onclick="cambioMenu(2)"><img src="botones/btn_d.png"/></ul>
+                </li>
+            </ul>
+
+            <ul class="colors" id="pelo">
+                <li>
+                    <ul class="cambioIzq" onclick="cambioMenu(7)"><img src="botones/btn_i.png"/></ul>
+                    <ul class="uno" id="item7">
+                        <li id="" onclick="changeColor(0,1)"><img src="texturas/cabello/1.png" /></li>
+                        <li id="" onclick="changeColor(1,1)"><img src="texturas/cabello/2.png" /></li>
+                        <li id="" onclick="changeColor(2,1)"><img src="texturas/cabello/3.png" /></li>
+                        <li id="" onclick="changeColor(3,1)"><img src="texturas/cabello/4.png" /></li>
+                        <li id="" onclick="changeColor(4,1)"><img src="texturas/cabello/5.png" /></li>
+                        <li id="" onclick="changeColor(5,1)"><img src="texturas/cabello/6.png" /></li>
+                        <li id="" onclick="changeColor(6,1)"><img src="texturas/cabello/7.png" /></li>
+                        <li id="" onclick="changeColor(7,1)"><img src="texturas/cabello/8.png" /></li>
+                    </ul>
+                    <ul class="dos" id="item8">
+                        <li id="" onclick="changeColor(8,1)"><img src="texturas/cabello/9.png" /></li>
+                        <li class="removePiece" id="rp12" onclick="removeEl(1)">
+                            <div class="help2" id="hremover12">
+                                <span>Remover</span> 
+                                <img class="helpArrow2" src="botones/FlechaAyuda.png" />    
+                            </div>
+                        </li>
+                    </ul>
+                    <ul class="cambioDer" onclick="cambioMenu(8)"><img src="botones/btn_d.png"/></ul>
+                </li>
+            </ul>
+
+            <ul class="colors" id="nariz">
+                <li>
+                    <ul class="cambioIzq" onclick="cambioMenu(3)"><img src="botones/btn_i.png"/></ul>
+                    <ul class="uno" id="item3">
+                        <li id="" onclick="changeColor(0,8)"><img src="texturas/nariz/1.png" /></li>
+                        <li id="" onclick="changeColor(1,8)"><img src="texturas/nariz/2.png" /></li>
+                        <li id="" onclick="changeColor(2,8)"><img src="texturas/nariz/3.png" /></li>
+                        <li id="" onclick="changeColor(3,8)"><img src="texturas/nariz/4.png" /></li>
+                        <li id="" onclick="changeColor(4,8)"><img src="texturas/nariz/5.png" /></li>
+                        <li id="" onclick="changeColor(5,8)"><img src="texturas/nariz/6.png" /></li>
+                        <li id="" onclick="changeColor(6,8)"><img src="texturas/nariz/7.png" /></li>
+                        <li id="" onclick="changeColor(7,8)"><img src="texturas/nariz/8.png" /></li>
+                    </ul>
+                    <ul class="dos" id="item4">
+                        <li class="removePiece" id="rp3" onclick="removeEl(8)">
+                            <div class="help2" id="hremover3">
+                                <span>Remover</span> 
+                                <img class="helpArrow2" src="botones/FlechaAyuda.png" />    
+                            </div>
+                        </li>
+                    </ul>
+                    <ul class="cambioDer" onclick="cambioMenu(4)"><img src="botones/btn_d.png"/></ul>
+                </li>
+            </ul>
+            <ul class="colors" id="ropa">
+                <li>
+                <ul class="cambioIzq" onclick="cambioMenu(5)"><img src="botones/btn_i.png"/></ul>
+                    <ul class="uno" id="item5">
+                        <li id="" onclick="changeColor(0,5)"><img src="texturas/ropa/1.png" /></li>
+                        <li id="" onclick="changeColor(1,5)"><img src="texturas/ropa/2.png" /></li>
+                        <li id="" onclick="changeColor(2,5)"><img src="texturas/ropa/3.png" /></li>
+                        <li id="" onclick="changeColor(3,5)"><img src="texturas/ropa/4.png" /></li>
+                        <li id="" onclick="changeColor(4,5)"><img src="texturas/ropa/5.png" /></li>
+                        <li id="" onclick="changeColor(5,5)"><img src="texturas/ropa/6.png" /></li>
+                        <li id="" onclick="changeColor(0,4)"><img src="texturas/ropa/7.png" /></li>
+                        <li id="" onclick="changeColor(1,4)"><img src="texturas/ropa/8.png" /></li>
+                    </ul>
+                    <ul class="dos" id="item6">
+                        <li id="" onclick="changeColor(2,4)"><img src="texturas/ropa/9.png" /></li>
+                        <li id="" onclick="changeColor(3,4)"><img src="texturas/ropa/10.png" /></li>
+                        <li id="" onclick="changeColor(4,4)"><img src="texturas/ropa/11.png" /></li>
+                        <li id="" onclick="changeColor(5,4)"><img src="texturas/ropa/12.png" /></li>
+                        <li class="removePiece" id="rp4" onclick="removeEl(4)">
+                            <div class="help2" id="hremover4">
+                                <span>Remover</span> 
+                                <img class="helpArrow2" src="botones/FlechaAyuda.png" />    
+                            </div>
+                        </li>
+                    </ul>
+                    <ul class="cambioDer" onclick="cambioMenu(6)"><img src="botones/btn_d.png"/></ul>
+                </li>
+            </ul>
+            <ul class="colors" id="forma">
+                <li>
+                    <ul class="uno">
+                        <li id="" onclick="changeColor(0,6)"><img src="texturas/formas/1.png" /></li>
+                        <li id="" onclick="changeColor(1,6)"><img src="texturas/formas/2.png" /></li>
+                        <li id="" onclick="changeColor(2,6)"><img src="texturas/formas/3.png" /></li>
+                        <li id="" onclick="changeColor(3,6)"><img src="texturas/formas/4.png" /></li>
+                        <li id="" onclick="changeColor(4,6)"><img src="texturas/formas/5.png" /></li>
+                        <li id="" onclick="changeColor(5,6)"><img src="texturas/formas/6.png" /></li>
+                        <li class="removePiece" id="rp5" onclick="removeEl(6)">
+                            <div class="help2" id="hremover5">
+                                <span>Remover</span> 
+                                <img class="helpArrow2" src="botones/FlechaAyuda.png" />    
+                            </div>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+            <ul class="colors" id="oreja">
+                <li>
+                    <ul class="uno" id="item">
+                        <li id="" onclick="changeColor(0,7)"><img src="texturas/orejas/1.png" /></li>
+                        <li id="" onclick="changeColor(1,7)"><img src="texturas/orejas/2.png" /></li>
+                        <li id="" onclick="changeColor(2,7)"><img src="texturas/orejas/3.png" /></li>
+                        <li id="" onclick="changeColor(3,7)"><img src="texturas/orejas/4.png" /></li>
+                        <li id="orejaperro" onclick="changeColor(4,7)"><img src="texturas/orejas/5.png" /></li>
+                        <li id="" onclick="changeColor(5,7)"><img src="texturas/orejas/6.png" /></li>
+                        <li class="removePiece" id="rp6" onclick="removeEl(7)">
+                            <div class="help2" id="hremover6">
+                                <span>Remover</span> 
+                                <img class="helpArrow2" src="botones/FlechaAyuda.png" />    
+                            </div>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+            <ul class="colors" id="boca"> 
+                <li>
+                    <ul class="uno">
+                        <li id="" onclick="changeColor(0,3)"><img src="texturas/bocas/11.png" /></li>
+                        <li id="" onclick="changeColor(1,3)"><img src="texturas/bocas/22.png" /></li>
+                        <li id="" onclick="changeColor(2,3)"><img src="texturas/bocas/33.png" /></li>
+                        <li id="" onclick="changeColor(3,3)"><img src="texturas/bocas/44.png" /></li>
+                        <li id="" onclick="changeColor(4,3)"><img src="texturas/bocas/55.png" /></li>
+                        <li id="" onclick="changeColor(5,3)"><img src="texturas/bocas/66.png" /></li>
+                        <li id="" onclick="changeColor(6,3)"><img src="texturas/bocas/77.png" /></li>
+                        <li class="removePiece" id="rp7" onclick="removeEl(3)">
+                            <div class="help2" id="hremover7">
+                                <span>Remover</span> 
+                                <img class="helpArrow2" src="botones/FlechaAyuda.png" />    
+                            </div>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+            <ul class="colors" id="bigote">
+                <li>
+                    <ul class="uno" id="item13">
+                        <li id="" onclick="changeColor(0,9)"><img src="texturas/bigote/1.png" /></li>
+                        <li id="" onclick="changeColor(1,9)"><img src="texturas/bigote/2.png" /></li>
+                        <li id="" onclick="changeColor(2,9)"><img src="texturas/bigote/3.png" /></li>
+                        <li class="removePiece" id="rp8" onclick="removeEl(9)">
+                            <div class="help2" id="hremover8">
+                                <span>Remover</span> 
+                                <img class="helpArrow2" src="botones/FlechaAyuda.png" />    
+                            </div>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+            <ul class="colors" id="accesorios">
+                <li>
+                    <ul class="cambioIzq" onclick="cambioMenu(11)"><img src="botones/btn_i.png"/></ul>
+                    <ul class="uno" id="item11">
+                        <li id="" onclick="changeColor(0,10)"><img src="texturas/accesorios/44.png" /></li>
+                        <li id="" onclick="changeColor(1,10)"><img src="texturas/accesorios/33.png" /></li>
+                        <li id="" onclick="changeColor(2,10)"><img src="texturas/accesorios/11.png" /></li>
+                        <li id="" onclick="changeColor(0,11)"><img src="texturas/accesorios/55.png" /></li>
+                        <li id="" onclick="changeColor(0,12)"><img src="texturas/accesorios/22.png" /></li>
+                        <li       onclick="changeColor(0,13)"><img id="lagafa" src="texturas/gafas/1.png" /></li>
+                        <li id="" onclick="changeColor(1,13)"><img src="texturas/gafas/2.png" /></li>
+                        <li id="" onclick="changeColor(0,14)"><img src="texturas/accesorios/7.png" /></li>
+                    </ul>
+                    <ul class="dos" id="item12">
+                    <li id="" onclick="changeColor(3,10)"><img src="texturas/accesorios/6.png" /></li>
+                        <li class="removePiece" id="rp9" onclick="removeEl(10)">
+                            <div class="help2" id="hremover9">
+                                <span>Remover</span> 
+                                <img class="helpArrow2" src="botones/FlechaAyuda.png" />    
+                            </div>
+                        </li>
+                    </ul>
+                    <ul class="cambioDer" onclick="cambioMenu(12)"><img src="botones/btn_d.png"/></ul>
+                </li>
+            </ul>
+            <ul class="colors" id="colorCuerpoDragui">
+                <li>
+                    <ul class="uno" id="item14">
+                        <li id="rosa" onclick="changeDragui(0,0);changeDragui(0,5);changeDragui(0,8)"></li>
+                        <li id="cafe" onclick="changeDragui(1,0);changeDragui(1,5);changeDragui(1,8)"></li>
+                        <li id="verde" onclick="changeDragui(2,0);changeDragui(2,5);changeDragui(2,8)"></li>
+                        <li id="rojo" onclick="changeDragui(3,0);changeDragui(3,5);changeDragui(3,8)"></li>
+                        <li id="amarillo" onclick="changeDragui(4,0);changeDragui(4,5);changeDragui(4,8)"></li>
+                        <li id="azul" onclick="changeDragui(5,0);changeDragui(5,5);changeDragui(5,8)"></li>
+                        <li class="removePiece" id="rp11" onclick="changeDragui(6,0);changeDragui(6,5);changeDragui(6,8);">
+                            <div class="help2" id="hremover11">
+                                <span>Remover</span> 
+                                <img class="helpArrow2" src="botones/FlechaAyuda.png" />    
+                            </div>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+            <ul class="colors" id="manchasDragui">
+                <li>
+                    <ul class="uno" id="item15">
+                        <li id="blanco" onclick="changeDragui(0,1)"></li>
+                        <li id="negro" onclick="changeDragui(1,1)"></li>
+                        <li id="azul" onclick="changeDragui(2,1)"></li>
+                        <li id="verde" onclick="changeDragui(3,1)"></li>
+                        <li id="amarillo" onclick="changeDragui(4,1)"></li>
+                        <li id="rojo" onclick="changeDragui(5,1)"></li>
+                        <li class="removePiece" id="rp10" onclick="removeEl(11)">
+                            <div class="help2" id="hremover10">
+                                <span>Remover</span> 
+                                <img class="helpArrow2" src="botones/FlechaAyuda.png" />    
+                            </div>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+             <ul class="colors" id="cuernosDragui">
+                 <li>
+                    <ul class="uno" id="item16">
+                        <li id="" onclick="changeDragui(0,2);changeDragui(0,3)"><img src="texturas/dragui/cuernos/1.png"/></li>
+                        <li id="" onclick="changeDragui(1,2);changeDragui(1,3)"><img src="texturas/dragui/cuernos/2.png"/></li>
+                        <li id="" onclick="changeDragui(2,2);changeDragui(2,3)"><img src="texturas/dragui/cuernos/3.png"/></li>
+                        <li id="" onclick="changeDragui(3,2);changeDragui(3,3)"><img src="texturas/dragui/cuernos/4.png"/></li>
+                        <li id="" onclick="changeDragui(4,2);changeDragui(4,3)"><img src="texturas/dragui/cuernos/5.png"/></li>
+                        <li id="" onclick="changeDragui(5,2);changeDragui(5,3)"><img src="texturas/dragui/cuernos/6.png"/></li>
+                        
+                    </ul>
+                </li>
+            </ul>
+             <ul class="colors" id="barrigaDragui">
+                 <li>
+                    <ul class="uno" id="item17">
+                        <li id="" onclick="changeDragui(0,4)"><img src="texturas/dragui/barriga/1.png"/></li>
+                        <li id="" onclick="changeDragui(1,4)"><img src="texturas/dragui/barriga/2.png"/></li>
+                        <li id="" onclick="changeDragui(2,4)"><img src="texturas/dragui/barriga/3.png"/></li>
+                        <li id="" onclick="changeDragui(3,4)"><img src="texturas/dragui/barriga/4.png"/></li>
+                        <li id="" onclick="changeDragui(4,4)"><img src="texturas/dragui/barriga/5.png"/></li>
+                        <li id="" onclick="changeDragui(5,4)"><img src="texturas/dragui/barriga/6.png"/></li>
+                        
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        <div id="espacioimp"></div>
+        <div class="herramientas" id="herra">
+            <form id="formpapertoy" action="imprime.php" method=post name=test onSubmit=setValue() target="_blank">
+                <button type="Submit " Name = "Submit1" class="download" id="imprimeme">
+                    <img src="botones/imprimir.png" />
+                    <div class="help" id="himp">
+                        <span>Imprimir</span>
+                        <img class="helpArrow" src="botones/FlechaAyuda.png" />    
+                    </div>
+                </button>
+                
+                <input id ="pasar" name=arv type=hidden>
+                <input id ="pasar2" name=fig type=hidden>
+            </form>
+            <button type="button" class="download" id="sonidomio" onclick="sonido()">
+                <div class="help" id="hsonido">
+                    <span>Quita el sonido</span>
+                    <img class="helpArrow" src="botones/FlechaAyuda.png" />    
+                </div>
+                <img src="botones/sonido.png" />
+            </button>
+
+            <button type="button" class="download" id="regresame" onclick="Regreso()">
+                <div class="help" id="hregreso">
+                    <span>Inicio</span>
+                    <img class="helpArrow" src="botones/FlechaAyuda.png" />    
+                </div>
+                <img src="botones/menu.png" />
+
+            </button>
+
+            <button type="button" class="download" id="reiniciame" onclick="Reinicio()">
+                <div class="help" id="hreinicio">
+                    <span>Reiniciar Personaje</span>
+                    <img class="helpArrow" src="botones/FlechaAyuda.png" />    
+                </div>
+                <img src="botones/reinicio.png" />
+            </button>
+
+            <button type="button" class="download" id="validame" onclick="validar()">
+                <div class="help" id="hvalida">
+                    <span>Entregar</span>
+                    <img class="helpArrow" src="botones/FlechaAyuda.png" />    
+                </div>
+                <img src="botones/entrega.png" />
+            </button>
+            
+            <button type="button" class="download" id="libre" onclick="libre()">
+                <div class="help" id="hlibre">
+                    <span>Modo Libre</span>
+                    <img class="helpArrow" src="botones/FlechaAyuda.png" />    
+                </div>
+                <img src="botones/botonhumano.png" />
+            </button>
+            <button type="button" class="download" id="oculto" onclick="advertencia(1)">
+                <div class="help" id="hocult">
+                    <span>Personaje Escondido</span>
+                    <img class="helpArrow" src="botones/FlechaAyuda.png" />    
+                </div>
+                <img id="gift" src="botones/boton_regalo_apagado.png"/>
+            </button>
+
+        </div>
+        
+    </div>
+    <div id="NuevoDragui">
+            <img class="boton" id="botondragui" src="botones/dragui.png" onclick="desbloqueado()">
+            <img class="boton" id="imagendragui" src="texturas/dragui.png" onclick="desbloqueado()">
+    </div>
+    <div id="Entregado">
+            <img class="boton" id="Botonbien"  onclick="validar()" src="botones/RETO_COMPLETADO.png">
+    </div>
+
+
+</section>
+<div id="loading">
+    
+</div>
+</body>
+
+</html>

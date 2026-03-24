@@ -1,0 +1,1226 @@
+*{
+    padding:0;
+    margin:0;
+}
+html{
+    width:100%;
+    height:100%;
+}
+
+
+@font-face {
+font-family: contenido;
+src: url(FuturaHandwritten.ttf);
+}
+@font-face {
+font-family: titulo;
+src: url(palameciatitling.ttf);
+}
+
+
+body{
+    text-align:center;
+    height:100%;
+    font-family: contenido;
+    font-size: 30px;
+    overflow: hidden;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -khtml-user-select: none;
+    -ms-user-select:none;
+    cursor: default;
+     width:100%;
+    height:100%;
+}
+ul,li{
+ list-style:none;  
+}
+
+
+
+#titulo{
+background:url("../texturas/title.jpg")center center fixed no-repeat;
+    background-size: 100% 100%;
+    height:100%;
+    width:100%;
+}
+
+
+
+#tutorial{
+background:url("../texturas/fondo.jpg")center center fixed no-repeat;
+    background-size: 100% 100%;
+    height:100%;
+    width:100%;
+    display:none;
+}
+
+
+#espaciotuto{
+    display:block;
+    height:68%;
+    
+}
+#containTuto{
+    background:url("../texturas/tuto.png")no-repeat fixed center center ;
+    border-radius:50px;
+    border: 6px solid #007176;
+    background-size: cover;
+    width:70%;
+    max-width:700px;
+    height:80%;
+    margin: auto;
+    position: relative;
+    top:10%;
+}
+#textoTuto{
+    display:inline-block;    
+    position: relative;
+    margin:auto;
+    top:39%;
+    left:0;
+    width: 95%;
+    right:21%;
+    
+    vertical-align: middle;
+
+
+}
+#backreto{
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.7);
+    display:none;
+    position:absolute;
+    top:0;
+    left:0;
+    z-index:20;
+}
+
+#backpista{
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.7);
+    display:none;
+    z-index:15;
+    position:absolute;
+    top:0;
+    left:0;
+}
+#pistaBig,#reto{
+  display:inline-block;    
+    position: relative;
+    margin:auto;
+    top:39%;
+    left:0;
+    width: 95%;
+    right:21%;
+    
+    vertical-align: middle;
+}
+
+#containPista,#containReto{
+    border: 6px solid #007176;
+    border-radius:50px;
+    background:url("../texturas/tuto.png")no-repeat fixed center center ;
+    background-size: cover;
+    width:90%;
+    
+    z-index:12;
+    height:50%;
+    position: absolute;
+    top:13%;
+
+}
+#containPista #Izq,#containPista #Der{
+    display: inline-block;
+}
+#selectorPista{
+    display:block;
+    height:10%;
+}
+#selectorPista span {
+    position:absolute;
+    top:15%;
+    left:30%;
+    z-index:2;
+}
+#selectorPista div{
+    width:5%;
+    display: inline-block;
+    position: relative;
+    cursor: pointer;
+    -webkit-filter: brightness(100%);
+    -moz-filter: brightness(100%);
+    -ms-filter: brightness(100%);
+    -o-filter: brightness(100%);
+    filter: brightness(100%); /* Para cuando es estándar funcione en todos */
+    filter: brightness(); /* IE4-8 and 9 */
+}
+#selectorPista div:hover{
+    -webkit-filter: brightness(70%);
+    -moz-filter: brightness(70%);
+    -ms-filter: brightness(70%);
+    -o-filter: brightness(70%);
+    filter: brightness(70%); /* Para cuando es estándar funcione en todos */
+    filter: brightness(); /* IE4-8 and 9 */
+}
+
+
+#selectorPista img {
+    width:44px;
+}
+
+.close{
+    font-size: 30px;
+    width: 75px;
+    height: 75px;
+    border-radius: 50px;
+    background: #F03 none repeat scroll 0% 0%;
+    color: #FFF;
+    border: 5px solid #CA0000;
+    font-weight: bold;
+    top:13%;
+    right:8%;
+    position:absolute;
+    z-index:13;
+    cursor: pointer;
+}
+.close:hover{
+    -ms-transform: scale(1.1,1.1); /* IE 9 */
+    -webkit-transform: scale(1.1,1.1); /* Safari */
+    transform: scale(1.1,1.1);
+}
+
+#direccion{
+    display:block;
+    height:16%;
+}
+
+#skip{
+    display:block;
+    height:14%;
+    
+}
+.skip{
+    background: rgba(0,0,0,0);
+    background: none;
+    border:none;
+    cursor: pointer;
+    width:40%;
+    max-width: 300px;
+   -webkit-filter: brightness(100%);
+    -moz-filter: brightness(100%);
+    -ms-filter: brightness(100%);
+    -o-filter: brightness(100%);
+    filter: brightness(100%); /* Para cuando es estándar funcione en todos */
+    filter: brightness(); /* IE4-8 and 9 */
+}
+.skip img{width: 70%;}
+
+.skip:hover{
+    -webkit-filter: brightness(70%);
+    -moz-filter: brightness(70%);
+    -ms-filter: brightness(70%);
+    -o-filter: brightness(70%);
+    filter: brightness(70%); /* Para cuando es estándar funcione en todos */
+    filter: brightness(); /* IE4-8 and 9 */
+}
+
+#juego{
+    height:100%;
+    width:100%;
+    background:url('../texturas/tuto.png')no-repeat fixed center center ;
+    background-size: cover;
+    display:none;
+}
+
+#padreCanvas{
+    width:50%;
+    height:50%;
+    min-height: 400px;
+    min-width: 400px;
+    position: absolute;
+    left:38%;
+    right:25%;
+    top:7%;
+}
+#demoCanvas{min-width: 400px;}
+#Cronometro{
+    position:absolute;
+    width:20%;
+    height:20%;
+    margin:auto 60% auto 20%;
+    top:10%;
+    left:0;
+    display: none;
+}
+#Cronometro img{
+    z-index:3;
+    position: absolute;
+    left:30px;
+}
+#Cronometro #Hora{
+    position: absolute;
+    top:50px;
+    left:70px;
+    font-size: 30px;
+    z-index:4;
+}
+#espacioimp{
+    position: absolute;
+    top:-800px;
+}
+
+
+#impresionCanvas{
+    position: absolute;
+    top:-800;
+    position:fixed;
+    left:100;
+}
+
+/*menu Inferiod*/
+
+.menuSup{
+    
+    display:block;
+    min-height:12%;
+    position:absolute;
+    height: 25%;
+    bottom:0;
+    border-radius:20px;
+    background:rgba(255,255,255,.25);
+    border:4px solid #fff;
+    background: rgba(255,255,255,0.5);
+    left:23%;
+    width:65%;
+    bottom:5%;
+    
+}
+#menuSup{
+    display: none;
+}
+.menuSup > ul{
+    display:none;
+
+}
+.menuSup ul li ul li{
+
+    width:60px;
+    height:60px;
+    display:inline-block;
+    line-height:40px;
+    border-radius: 8px;
+    border:2px solid black;
+    cursor:pointer;
+
+    background: white;
+}
+#lagafa{
+    -webkit-filter: brightness(50%);
+    -moz-filter: brightness(50%);
+    -ms-filter: brightness(50%);
+    -o-filter: brightness(50%);
+    filter: brightness(50%); /* Para cuando es estándar funcione en todos */
+    filter: brightness(); 
+}
+.colors{
+    height:100%;
+    margin:auto;
+    width:400px;
+    
+    padding: 1%;
+}
+
+
+.dos{display: none;}
+.uno{
+    display: inline-block;
+    width:80%;
+}
+.cambioIzq{
+    display: inline-block;
+    width:8%;
+    height:100%;
+    position: absolute;
+    left:0;
+    top:25%;
+}
+.cambioDer{
+    display: inline-block;
+    width:8%;
+    height:100%;
+    position: absolute;
+    top:25%;
+    right: 40px;
+}
+.cambioDer img{position:absolute;}
+.cambioIzq img{position:absolute;}
+
+#botonpista,#botonreto{
+    cursor: pointer;
+    
+}
+#botonpista:hover,#botonreto:hover{
+    -ms-transform: scale(1.1,1.1) rotate(2deg); /* IE 9 */
+    -webkit-transform: scale(1.1,1.1) rotate(2deg); /* Safari */
+    transform: scale(1.1,1.1) rotate(2deg);
+}
+
+.colors li img{
+    width:100%;
+    height:auto;
+    float:left;
+}
+
+#rosa{background:#f7dbc4;}
+#cafe{background:#89592e;}
+#verde{background:#24bc24;}
+#rojo{background:#9e0b19;}
+#amarillo{background:#f4be1c;}
+#azul{background:#2fbad1;}
+#violeta{background:#bf38ce;}
+
+#PaperDragui{display:none;}
+#blanco{ background:#fff;}
+#negro{ background:#000;}
+
+
+#Entregado{
+position:absolute;
+top:45%;
+left:45%;
+
+display:none;
+
+}
+
+/*menu Inferiod*/
+
+.menuAlto{
+    display:block;
+    min-height:13%;
+}
+.menuAlto ul li{
+    width:19%;
+    max-width: 170px;
+    height:100%;
+    display:inline-block;
+    float:right;
+    line-height:40px;
+    border-radius: 8px;
+    
+}
+
+.menuAlto ul li img{
+    width:100%;
+    height:100%;
+}
+
+/*Canvas*/
+.canvas{
+    display:inline-block;
+    height:70%;
+    width:50%;
+}
+canvas{
+    background:rgba(0,0,0,0);
+}
+/*Menú Lateral Izquierdo*/
+.menuIz{
+    display:inline-block;
+    height:80%;
+    
+    margin:-2% 0 0 0;
+    text-align:center;
+    width:20%;
+    float:left;
+    font-family: contenido;
+    font-size: 23;
+    color:white;
+    z-index: 14;
+}
+.menuIz ul,.menuDer ul{
+    
+    text-align:center;
+    width:100%;
+    cursor:pointer;
+    height:100%;
+    
+}
+
+.menuIz ul li:hover>.showme{
+    display:inline-block;
+    width:130px;
+}
+.menuIz ul li:hover{
+    background:#ffad01;
+    
+}
+.menuIz .showme{
+    position:absolute;
+    right:-123px;
+    top:0;
+    display:none;
+    width:160px;
+}
+.menuIz .showme li{
+    display:inline-block;
+    width:60px;
+}
+
+
+
+/*Menu Lateral Derecho*/
+
+.menuDer{
+    display:inline-block;
+    height:80%;
+    
+    margin:0 auto;
+    text-align:center;
+    width:24%;
+}
+.menuDer ul{
+    margin:5px auto;
+    text-align:center;
+    width:100%;
+    height:10%;
+    cursor:pointer;
+}
+.menuDer ul li,.menuIz ul li{
+    width:100%;
+    height:8.4%;
+    background:#ffd500;
+    min-width: 133px;
+    min-height: 22px;
+    text-align:center;
+    position:relative;
+    border:4px solid #ffaa02;
+    border-radius: 0 50px 50px 0;
+    z-index:1;
+}
+.menuDer ul li:hover>.showme{
+    display:inline-block;
+    width:100px;
+}
+.menuDer ul li:hover{
+    background:red;
+    
+}
+.menuDer .showme{
+    position:absolute;
+    left:-80px;
+    top:0;
+    display:none;
+}
+/*Generales de los menus*/
+
+.accesories img{
+    position:absolute;
+    top:8px;
+    left:15px;
+}
+.menuIz ul li ul li img,.menuDer ul li ul li img{
+    width:50px;
+    height:50px;
+}
+
+.titleCont{
+    height:60px;
+    display:none;
+    position:relative;
+    text-align:center;
+}
+
+.title{
+    position:absolute;
+    display:block;
+    text-align:center;
+    margin:0 auto;
+
+}
+
+
+.herramientas{
+    position: absolute;
+    display:inline-block;
+    right:0;
+    top:10%;
+      width:80px;
+      z-index:8;
+}
+.herramientas img{
+    width:100%;
+    height:30%;
+    cursor: pointer;
+}
+.download, .iniciarJuego,.adelante,.atras{
+    position: relative;
+    display:block;
+    background: none;
+    border:none;
+    width:100%;
+    cursor: pointer;
+    -webkit-filter: brightness(100%);
+    -moz-filter: brightness(100%);
+    -ms-filter: brightness(100%);
+    -o-filter: brightness(100%);
+    filter: brightness(100%); /* Para cuando es estándar funcione en todos */
+    filter: brightness(); /* IE4-8 and 9 */
+
+}
+.download:hover, .iniciarJuego:hover,.adelante:hover,.atras:hover{
+    -webkit-filter: brightness(70%);
+    -moz-filter: brightness(70%);
+    -ms-filter: brightness(70%);
+    -o-filter: brightness(70%);
+    filter: brightness(70%); /* Para cuando es estándar funcione en todos */
+    filter: brightness(); /* IE4-8 and 9 */
+
+}
+
+.herramientas button{position:relative;}
+.herramientas button .help{
+    position:absolute;
+    left:-150px;
+    top:35px;
+    width:100px;
+    background:url("../texturas/tuto.png")no-repeat fixed center center ;
+    border-radius:7px;
+    border: 3px solid #007176;
+    background-size: cover;
+    font-family: contenido;
+    display:none;
+    font-size: 20px;
+}
+
+.herramientas button .helpArrow{
+    position:absolute;
+    left:110px;
+    top:-18px;
+    width:50px;
+    height:auto;
+}
+.accesories{
+    line-height: 130%;
+}
+#validame{
+    opacity:0.5;
+}
+.herramientas #imprimeme:hover > #himp{
+    display:inline-block;
+}
+.herramientas #sonidomio:hover > #hsonido{
+    display:inline-block;
+}
+.herramientas #regresame:hover > #hregreso{
+    display:inline-block;
+}
+.herramientas #reiniciame:hover > #hreinicio{
+    display:inline-block;
+}
+.herramientas #validame:hover > #hvalida{
+    display:inline-block;
+}
+.herramientas #libre:hover > #hlibre{
+    display:inline-block;
+}
+.herramientas #oculto:hover > #hocult{
+    display:inline-block;
+}
+
+
+
+.help2{
+    position:absolute;
+    left:90px;
+    top:0px;
+    width:100px;
+    background:url("../texturas/tuto.png")no-repeat fixed center center ;
+    border-radius:7px;
+    border: 3px solid #007176;
+    background-size: cover;
+    font-family: contenido;
+    font-size: 20px;
+    display: none;
+}
+
+.help2 .helpArrow2{
+    position:absolute;
+    left:-50px;
+    top:-5px;
+    width:50px;
+    height:auto;
+}
+#rp0:hover > #hremover0{
+    display:inline-block;
+}
+#rp1:hover > #hremover{
+    display:inline-block;
+}
+#rp2:hover > #hremover2{
+    display:inline-block;
+}
+#rp3:hover > #hremover3{
+    display:inline-block;
+}
+#rp4:hover > #hremover4{
+    display:inline-block;
+}
+#rp5:hover > #hremover5{
+    display:inline-block;
+}
+#rp6:hover > #hremover6{
+    display:inline-block;
+}
+#rp7:hover > #hremover7{
+    display:inline-block;
+}
+#rp8:hover > #hremover8{
+    display:inline-block;
+}
+#rp9:hover > #hremover9{
+    display:inline-block;
+}
+#rp10:hover > #hremover10{
+    display:inline-block;
+}
+#rp11:hover > #hremover11{
+    display:inline-block;
+}
+
+#oculto,#libre,#regalodragui{
+    display:none;
+}
+#orejaperro img{width:80%;}
+
+.adelante,.atras{
+    display:inline-block;
+    width:15%;
+}
+.iniciarJuego{
+    position: absolute;
+    bottom:7%;
+    left:30%;
+    right:40%;
+    width:30%;
+
+}
+#NuevoDragui{
+    position: absolute;
+    z-index:14;
+    width:100%;
+    height:100%;
+    top:0%;
+    left:0;
+    display: none;
+}
+#botondragui{
+    width:50%;
+    max-width: 400px;
+    display:block;
+    margin:auto;
+    position: absolute;
+    top:35%;
+    left:26%;
+}
+#imagendragui{
+    width:50%;
+    max-width: 300px;
+    display:block;
+    margin:auto;
+    position: absolute;
+    top:11%;
+    left:12%;
+    transform:rotate(-9deg);
+}
+
+#container{
+    height:100%;
+    width:100%;
+    background:url('../texturas/fondo.png')no-repeat fixed center center;
+    background-size: cover;
+    position: fixed;
+}
+#nubes{
+    width:100%;
+    height:100%;
+    background: url('../texturas/nubes.png')repeat;
+    position: absolute;
+    z-index: 0;
+    animation:nubecillas 30s linear infinite;
+}
+
+.iniciarJuego img{
+    width:100%;
+}
+.sonido{
+    position: relative;
+    display:block;
+    background: none;
+    border:none;
+    width:100%;
+}
+.home{
+   position: relative;
+    display:block;
+    background: none;
+    border:none;
+    width:100%;
+}
+.reinicio{
+    position: relative;
+    display:block;
+    background: none;
+    border:none;
+    width:100%;
+}
+.menuSup ul .removePiece{
+    
+    background:#fff;
+    font-size: 50px;
+    position:relative;
+}
+
+
+/*RESPONSIVE Ancho*/
+
+/*840 - 746*/
+@media only screen and (max-width: 840px) and (min-width: 802px) {  
+    .menuSup ul li ul li{
+        width:60px;
+        height:60px;
+    }
+    .herramientas{
+    width:90px;
+   }
+   
+}    
+
+
+@media only screen and (max-width: 720px) {  
+    body{font-size: 10px;}
+    #padreCanvas{
+        left:20%;
+    }
+    .close{
+        width: 50px;
+        height: 50px;
+         top:7%;
+    }
+}
+
+/*746 - 350*/
+@media only screen and (max-width: 802px) and (min-width: 350px) {  
+    body{font-size: 20px;}
+    #textoTuto{font-size: 20px;}
+    .menuSup ul li ul li{
+        width:50px;
+        height:50px;
+    }
+    .colors{width: 300px;}
+}
+
+@media only screen and (max-width: 940px) and (min-width: 746px) {  
+    body{font-size: 20px;}
+    #textoTuto{font-size: 30px;}
+}
+@media only screen and (max-width: 550px) {  
+    #pistaBig,#reto{font-size: 15px;top:6%;}
+}
+
+
+@media only screen and (max-width: 485px) {  
+    body{font-size: 20px;}
+    #textoTuto{top:17%;font-size: 15px;}
+} 
+
+
+@media only screen and (max-width: 350px) {  
+    body{font-size: 10px;overflow: visible;}
+    #padreCanvas{left:20%;}
+    #textoTuto{top:17%;font-size: 15px;}
+    .close{
+        top:5%;
+    }
+}
+@media only screen and (max-width: 230px) {  
+    #textoTuto{top:17%;font-size: 10px;}
+}
+
+/*RESPONSIVE Alto*/
+
+@media only screen and (max-height: 578px) and (min-height: 485px)  and (min-width: 540px){  
+    body{font-size: 25px;}
+     
+    .download{
+        width:80%;
+    }
+   
+    .menuSup ul li ul li{
+        width:50px;
+        height:50px;
+    }
+    .colors{width: 350px;}
+    .menuSup{bottom:0;}
+    #pista, #reto{top:17%;}
+} 
+
+@media only screen and (max-height: 485px) and (min-width: 296px){
+    
+    .herramientas{
+        top:12%;
+        width:80px;
+    }
+    body{font-size: 20px;}
+    
+    .download{
+        width:80%;
+    }
+    .colors{width: 500px;padding:0;}
+    .menuSup ul li ul li{
+        width:40px;
+        height:40px;
+    }
+    .cambioIzq,.cambioDer{width:5%;}
+    .menuSup{
+        bottom:0;
+        height:10%;}
+        #padreCanvas{top:0;}
+        #pista, #reto{top:17%;}
+        .close{
+            top:5%;
+
+        }
+}
+@media only screen and (max-height: 440px) and (min-height: 351px)  {
+    #padreCanvas{
+        left:43%;
+        top:20%;
+    }
+    .herramientas{
+        top:12%;
+        width:70px;
+    }
+}
+
+@media only screen and (max-height: 351px)  {
+    #padreCanvas{
+        left:43%;
+        top:10%;
+    }
+    .herramientas{
+        width:60px;
+   }
+  
+}
+
+@media only screen and (max-height: 383px)  {  
+    .herramientas{
+        top:13%;
+        width:50px;
+    }
+}
+@media only screen and (max-height: 240px)  {  
+    .herramientas{
+        top:13%;
+        width:50px;
+    }
+    #textoTuto{font-size: 15px;}
+
+    .nota{height:5%;}
+    #nota{text-align:center;color:white;}
+    .boton{cursor:pointer;}
+    #pistaBig,#reto{font-size: 10px;}
+    .close{
+            top:1%;
+            width:40px;
+            height:40px;
+            font-size: 23px;
+        }
+ }
+@media only screen and (max-height: 368px) and (min-width: 464px) {  
+    #textoTuto{top:24%;}
+
+}
+@media only screen and (max-height: 418) and (min-width: 530px) {  
+    #pistaBig,#reto{font-size: 15px;}
+}
+
+#regalo{
+    display:inline-block;
+    margin:0 auto;
+    width:40%;
+    cursor:pointer;
+    animation: tada 5s infinite;
+
+}
+@-webkit-keyframes tada {
+  from {
+    -webkit-transform: scale3d(1, 1, 1);
+    transform: scale3d(1, 1, 1);
+  }
+
+  10%, 20% {
+    -webkit-transform: scale3d(.9, .9, .9) rotate3d(0, 0, 1, -3deg);
+    transform: scale3d(.9, .9, .9) rotate3d(0, 0, 1, -3deg);
+  }
+
+  30%, 50%, 70%, 90% {
+    -webkit-transform: scale3d(1.1, 1.1, 1.1) rotate3d(0, 0, 1, 3deg);
+    transform: scale3d(1.1, 1.1, 1.1) rotate3d(0, 0, 1, 3deg);
+  }
+
+  40%, 60%, 80% {
+    -webkit-transform: scale3d(1.1, 1.1, 1.1) rotate3d(0, 0, 1, -3deg);
+    transform: scale3d(1.1, 1.1, 1.1) rotate3d(0, 0, 1, -3deg);
+  }
+
+  to {
+    -webkit-transform: scale3d(1, 1, 1);
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+
+
+@-webkit-keyframes tada {
+  from {
+    -webkit-transform: scale3d(1, 1, 1);
+    transform: scale3d(1, 1, 1);
+  }
+
+  10%, 20% {
+    -webkit-transform: scale3d(.9, .9, .9) rotate3d(0, 0, 1, -3deg);
+    transform: scale3d(.9, .9, .9) rotate3d(0, 0, 1, -3deg);
+  }
+
+  30%, 50%, 70%, 90% {
+    -webkit-transform: scale3d(1.1, 1.1, 1.1) rotate3d(0, 0, 1, 3deg);
+    transform: scale3d(1.1, 1.1, 1.1) rotate3d(0, 0, 1, 3deg);
+  }
+
+  40%, 60%, 80% {
+    -webkit-transform: scale3d(1.1, 1.1, 1.1) rotate3d(0, 0, 1, -3deg);
+    transform: scale3d(1.1, 1.1, 1.1) rotate3d(0, 0, 1, -3deg);
+  }
+
+  to {
+    -webkit-transform: scale3d(1, 1, 1);
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+
+@keyframes tada {
+  from {
+    -webkit-transform: scale3d(1, 1, 1);
+    transform: scale3d(1, 1, 1);
+  }
+
+  10%, 20% {
+    -webkit-transform: scale3d(.9, .9, .9) rotate3d(0, 0, 1, -3deg);
+    transform: scale3d(.9, .9, .9) rotate3d(0, 0, 1, -3deg);
+  }
+
+  30%, 50%, 70%, 90% {
+    -webkit-transform: scale3d(1.1, 1.1, 1.1) rotate3d(0, 0, 1, 3deg);
+    transform: scale3d(1.1, 1.1, 1.1) rotate3d(0, 0, 1, 3deg);
+  }
+
+  40%, 60%, 80% {
+    -webkit-transform: scale3d(1.1, 1.1, 1.1) rotate3d(0, 0, 1, -3deg);
+    transform: scale3d(1.1, 1.1, 1.1) rotate3d(0, 0, 1, -3deg);
+  }
+
+  to {
+    -webkit-transform: scale3d(1, 1, 1);
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+.tada {
+   position: relative;
+    display:block;
+    background: none;
+    border:none;
+    width:100%;
+  
+  animation: tada 5s infinite;
+}
+
+
+
+
+
+
+@-webkit-keyframes bounceInDown {
+  from, 60%, 75%, 90%, to {
+    -webkit-animation-timing-function: cubic-bezier(0.215, 0.610, 0.355, 1.000);
+    animation-timing-function: cubic-bezier(0.215, 0.610, 0.355, 1.000);
+  }
+
+  0% {
+    opacity: 0;
+    -webkit-transform: translate3d(0, -3000px, 0);
+    transform: translate3d(0, -3000px, 0);
+  }
+
+  60% {
+    opacity: 1;
+    -webkit-transform: translate3d(0, 25px, 0);
+    transform: translate3d(0, 25px, 0);
+  }
+
+  75% {
+    -webkit-transform: translate3d(0, -10px, 0);
+    transform: translate3d(0, -10px, 0);
+  }
+
+  90% {
+    -webkit-transform: translate3d(0, 5px, 0);
+    transform: translate3d(0, 5px, 0);
+  }
+
+  to {
+    -webkit-transform: none;
+    transform: none;
+  }
+}
+
+@keyframes bounceInDown {
+  from, 60%, 75%, 90%, to {
+    -webkit-animation-timing-function: cubic-bezier(0.215, 0.610, 0.355, 1.000);
+    animation-timing-function: cubic-bezier(0.215, 0.610, 0.355, 1.000);
+  }
+
+  0% {
+    opacity: 0;
+    -webkit-transform: translate3d(0, -3000px, 0);
+    transform: translate3d(0, -3000px, 0);
+  }
+
+  60% {
+    opacity: 1;
+    -webkit-transform: translate3d(0, 25px, 0);
+    transform: translate3d(0, 25px, 0);
+  }
+
+  75% {
+    -webkit-transform: translate3d(0, -10px, 0);
+    transform: translate3d(0, -10px, 0);
+  }
+
+  90% {
+    -webkit-transform: translate3d(0, 5px, 0);
+    transform: translate3d(0, 5px, 0);
+  }
+
+  to {
+    -webkit-transform: none;
+    transform: none;
+  }
+}
+
+.bounceInDown {
+  -webkit-animation-name: bounceInDown;
+  animation-name: bounceInDown;
+}
+
+
+
+
+
+#brillos
+{ 
+    background: url('../Secuencia_Brillos/brillos.png') no-repeat;
+    overflow: hidden;
+    
+    background-position: -0px -0px;
+    text-indent: -9999px;
+    text-align: left;
+    width: 318px; height: 211px;
+    z-index:6;
+    /*animation:shine 10s steps(60,end) infinite;*/
+}
+#mibrillo{
+    position:absolute;
+    z-index: 6;
+    display: inline-block;
+}
+
+
+#loading{
+    display: none;
+    z-index:20;
+    position: absolute;
+    top:0;
+    left:0;
+    background: url("../Loader_Papelador.gif")fixed center center no-repeat;
+    background-size: cover;
+    width:100%;
+    height:100%;
+}
+
+
+
+@-webkit-keyframes terminada {
+  from {
+    opacity: 0;
+    -webkit-transform: scale3d(.1, .1, .1) translate3d(1000px, 0, 0);
+    transform: scale3d(.1, .1, .1) translate3d(1000px, 0, 0);
+    -webkit-animation-timing-function: cubic-bezier(0.550, 0.055, 0.675, 0.190);
+    animation-timing-function: cubic-bezier(0.550, 0.055, 0.675, 0.190);
+  }
+
+  60% {
+    opacity: 1;
+    -webkit-transform: scale3d(.475, .475, .475) translate3d(-10px, 0, 0);
+    transform: scale3d(.475, .475, .475) translate3d(-10px, 0, 0);
+    -webkit-animation-timing-function: cubic-bezier(0.175, 0.885, 0.320, 1);
+    animation-timing-function: cubic-bezier(0.175, 0.885, 0.320, 1);
+  }
+}
+
+@keyframes terminada {
+  from {
+    opacity: 0;
+    -webkit-transform: scale3d(.1, .1, .1) translate3d(1000px, 0, 0);
+    transform: scale3d(.1, .1, .1) translate3d(1000px, 0, 0);
+    -webkit-animation-timing-function: cubic-bezier(0.550, 0.055, 0.675, 0.190);
+    animation-timing-function: cubic-bezier(0.550, 0.055, 0.675, 0.190);
+  }
+
+  60% {
+    opacity: 1;
+    -webkit-transform: scale3d(.475, .475, .475) translate3d(-10px, 0, 0);
+    transform: scale3d(.475, .475, .475) translate3d(-10px, 0, 0);
+    -webkit-animation-timing-function: cubic-bezier(0.175, 0.885, 0.320, 1);
+    animation-timing-function: cubic-bezier(0.175, 0.885, 0.320, 1);
+  }
+}
+
+
+
+
+@-webkit-keyframes nubecillas {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 224% 0;
+  }
+}
+
+@keyframes nubecillas {
+   from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 224% 0;
+  }
+}

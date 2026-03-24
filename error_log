@@ -1,0 +1,63 @@
+[07-Jan-2016 15:49:35] PHP Notice:  Undefined offset:  13 in /home3/raptor/public_html/Carvajal/papelador/imprime.php on line 211
+[07-Jan-2016 15:49:35] PHP Notice:  Undefined offset:  13 in /home3/raptor/public_html/Carvajal/papelador/imprime.php on line 213
+[07-Jan-2016 15:49:40] PHP Fatal error:  Uncaught exception 'Exception' with message 'FPDF error: Some data has already been output, can't send PDF file (output started at /home3/raptor/public_html/Carvajal/papelador/imprime.php:211)' in /home3/raptor/public_html/Carvajal/papelador/lib/fpdf.php:271
+Stack trace:
+#0 /home3/raptor/public_html/Carvajal/papelador/lib/fpdf.php(1052): FPDF->Error('Some data has a...')
+#1 /home3/raptor/public_html/Carvajal/papelador/lib/fpdf.php(999): FPDF->_checkoutput()
+#2 /home3/raptor/public_html/Carvajal/papelador/imprime.php(223): FPDF->Output()
+#3 {main}
+  thrown in /home3/raptor/public_html/Carvajal/papelador/lib/fpdf.php on line 271
+[07-Jan-2016 15:51:34] PHP Notice:  Undefined offset:  13 in /home3/raptor/public_html/Carvajal/papelador/imprime.php on line 211
+[07-Jan-2016 15:51:34] PHP Notice:  Undefined offset:  13 in /home3/raptor/public_html/Carvajal/papelador/imprime.php on line 213
+[07-Jan-2016 15:51:36] PHP Notice:  Undefined offset:  13 in /home3/raptor/public_html/Carvajal/papelador/imprime.php on line 211
+[07-Jan-2016 15:51:36] PHP Notice:  Undefined offset:  13 in /home3/raptor/public_html/Carvajal/papelador/imprime.php on line 213
+[07-Jan-2016 15:51:39] PHP Fatal error:  Uncaught exception 'Exception' with message 'FPDF error: Some data has already been output, can't send PDF file (output started at /home3/raptor/public_html/Carvajal/papelador/imprime.php:211)' in /home3/raptor/public_html/Carvajal/papelador/lib/fpdf.php:271
+Stack trace:
+#0 /home3/raptor/public_html/Carvajal/papelador/lib/fpdf.php(1052): FPDF->Error('Some data has a...')
+#1 /home3/raptor/public_html/Carvajal/papelador/lib/fpdf.php(999): FPDF->_checkoutput()
+#2 /home3/raptor/public_html/Carvajal/papelador/imprime.php(223): FPDF->Output()
+#3 {main}
+  thrown in /home3/raptor/public_html/Carvajal/papelador/lib/fpdf.php on line 271
+[07-Jan-2016 15:51:41] PHP Fatal error:  Uncaught exception 'Exception' with message 'FPDF error: Some data has already been output, can't send PDF file (output started at /home3/raptor/public_html/Carvajal/papelador/imprime.php:211)' in /home3/raptor/public_html/Carvajal/papelador/lib/fpdf.php:271
+Stack trace:
+#0 /home3/raptor/public_html/Carvajal/papelador/lib/fpdf.php(1052): FPDF->Error('Some data has a...')
+#1 /home3/raptor/public_html/Carvajal/papelador/lib/fpdf.php(999): FPDF->_checkoutput()
+#2 /home3/raptor/public_html/Carvajal/papelador/imprime.php(223): FPDF->Output()
+#3 {main}
+  thrown in /home3/raptor/public_html/Carvajal/papelador/lib/fpdf.php on line 271
+[07-Jan-2016 15:52:04] PHP Notice:  Undefined offset:  13 in /home3/raptor/public_html/Carvajal/papelador/imprime.php on line 211
+[07-Jan-2016 15:52:04] PHP Notice:  Undefined offset:  13 in /home3/raptor/public_html/Carvajal/papelador/imprime.php on line 213
+[07-Jan-2016 15:52:09] PHP Fatal error:  Uncaught exception 'Exception' with message 'FPDF error: Some data has already been output, can't send PDF file (output started at /home3/raptor/public_html/Carvajal/papelador/imprime.php:211)' in /home3/raptor/public_html/Carvajal/papelador/lib/fpdf.php:271
+Stack trace:
+#0 /home3/raptor/public_html/Carvajal/papelador/lib/fpdf.php(1052): FPDF->Error('Some data has a...')
+#1 /home3/raptor/public_html/Carvajal/papelador/lib/fpdf.php(999): FPDF->_checkoutput()
+#2 /home3/raptor/public_html/Carvajal/papelador/imprime.php(223): FPDF->Output()
+#3 {main}
+  thrown in /home3/raptor/public_html/Carvajal/papelador/lib/fpdf.php on line 271
+[07-Jan-2016 15:55:10] PHP Notice:  Undefined offset:  13 in /home3/raptor/public_html/Carvajal/papelador/imprime.php on line 211
+[07-Jan-2016 15:55:10] PHP Notice:  Undefined offset:  13 in /home3/raptor/public_html/Carvajal/papelador/imprime.php on line 213
+[07-Jan-2016 15:55:16] PHP Fatal error:  Uncaught exception 'Exception' with message 'FPDF error: Some data has already been output, can't send PDF file (output started at /home3/raptor/public_html/Carvajal/papelador/imprime.php:211)' in /home3/raptor/public_html/Carvajal/papelador/lib/fpdf.php:271
+Stack trace:
+#0 /home3/raptor/public_html/Carvajal/papelador/lib/fpdf.php(1052): FPDF->Error('Some data has a...')
+#1 /home3/raptor/public_html/Carvajal/papelador/lib/fpdf.php(999): FPDF->_checkoutput()
+#2 /home3/raptor/public_html/Carvajal/papelador/imprime.php(223): FPDF->Output()
+#3 {main}
+  thrown in /home3/raptor/public_html/Carvajal/papelador/lib/fpdf.php on line 271
+[07-Jan-2016 15:55:57] PHP Notice:  Undefined offset:  13 in /home3/raptor/public_html/Carvajal/papelador/imprime.php on line 211
+[07-Jan-2016 15:55:57] PHP Notice:  Undefined offset:  13 in /home3/raptor/public_html/Carvajal/papelador/imprime.php on line 213
+[07-Jan-2016 15:56:02] PHP Fatal error:  Uncaught exception 'Exception' with message 'FPDF error: Some data has already been output, can't send PDF file (output started at /home3/raptor/public_html/Carvajal/papelador/imprime.php:211)' in /home3/raptor/public_html/Carvajal/papelador/lib/fpdf.php:271
+Stack trace:
+#0 /home3/raptor/public_html/Carvajal/papelador/lib/fpdf.php(1052): FPDF->Error('Some data has a...')
+#1 /home3/raptor/public_html/Carvajal/papelador/lib/fpdf.php(999): FPDF->_checkoutput()
+#2 /home3/raptor/public_html/Carvajal/papelador/imprime.php(223): FPDF->Output()
+#3 {main}
+  thrown in /home3/raptor/public_html/Carvajal/papelador/lib/fpdf.php on line 271
+[07-Jan-2016 15:57:45] PHP Notice:  Undefined offset:  13 in /home3/raptor/public_html/Carvajal/papelador/imprime.php on line 211
+[07-Jan-2016 15:57:45] PHP Notice:  Undefined offset:  13 in /home3/raptor/public_html/Carvajal/papelador/imprime.php on line 213
+[07-Jan-2016 15:57:50] PHP Fatal error:  Uncaught exception 'Exception' with message 'FPDF error: Some data has already been output, can't send PDF file (output started at /home3/raptor/public_html/Carvajal/papelador/imprime.php:211)' in /home3/raptor/public_html/Carvajal/papelador/lib/fpdf.php:271
+Stack trace:
+#0 /home3/raptor/public_html/Carvajal/papelador/lib/fpdf.php(1052): FPDF->Error('Some data has a...')
+#1 /home3/raptor/public_html/Carvajal/papelador/lib/fpdf.php(999): FPDF->_checkoutput()
+#2 /home3/raptor/public_html/Carvajal/papelador/imprime.php(223): FPDF->Output()
+#3 {main}
+  thrown in /home3/raptor/public_html/Carvajal/papelador/lib/fpdf.php on line 271
