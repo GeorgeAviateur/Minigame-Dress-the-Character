@@ -30,7 +30,8 @@ The project focuses on user experience, visual feedback, and engaging interactio
 ## 🚀 Live Demo
 
 👉 [Play the game](#)  
-*(Replace with your link)*
+
+I will publish the game soon.
 
 ---
 
